@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POS Kopi Senja</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">Kopi Senja POS</header>
+
+    <main class="pos">
+      <section class="products-panel">
+        <div class="filter-bar">
+          <button
+            class="filter-btn active"
+            onclick="filterProducts('all', this)"
+          >
+            All
+          </button>
+          <button class="filter-btn" onclick="filterProducts('hot', this)">
+            Hot
+          </button>
+          <button class="filter-btn" onclick="filterProducts('cold', this)">
+            Cold
+          </button>
+          <button class="filter-btn" onclick="filterProducts('snack', this)">
+            Snack
+          </button>
+          <!-- tombol All, hot, Cold, Snack -->
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <aside class="order-panel">
+        <h2>Pesanan</h2>
+        <div id="orderItems"></div>
+
+        <p class="total-row">Total: <strong id="orderTotal">Rp 0</strong></p>
+
+        <label for="paidInput">Uang diterima</label>
+        <input type="text" id="paidInput" inputmode="numeric" />
+
+        <p class="change-row">
+          Kembalian: <strong id="changeAmount">Rp 0</strong>
+        </p>
+        <p class="pos-error" id="posError" role="alert"></p>
+
+        <button id="finishBtn">Selesai</button>
+      </aside>
+    </main>
+    <section class="summary">
+      <h2>Ringkasan Transaksi</h2>
+      <p>Transaksi: <strong id="sumCount">0</strong></p>
+      <p>Item terjual: <strong id="sumItems">0</strong></p>
+      <p>Total Pendapatan: <strong id="sumRevenue">Rp 0</strong></p>
+    </section>
+    <section class="history">
+      <h2>Riwayat Transaksi</h2>
+      <div id="historyList"></div>
+    </section>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

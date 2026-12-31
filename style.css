@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #fdfbf7;
+  color: #2c221e;
+}
+
+.topbar {
+  padding: 1rem;
+  background-color: #2c221e;
+  color: #fdfbf7;
+  font-weight: bold;
+}
+
+.order-panel {
+  background-color: #fff;
+  border: 1px solid #c87d55;
+  border-radius: 12px;
+  padding: 1rem;
+  align-self: start;
+}
+
+.pos {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.8rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #c87d55;
+  color: #fff;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: #a15c3f;
+}
+
+.product-card {
+  background-color: #fff;
+  border: 1px solid #c87d55;
+  border-radius: 8px;
+  padding: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.order-item {
+  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: 1fr 5.5rem 1.8rem 1.8rem 4.5rem;
+  align-items: center;
+
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #c87d55;
+}
+
+.order-item span:nth-child(2) {
+  text-align: right;
+}
+
+.order-item button {
+  width: 100%;
+}
+
+.product-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-card button,
+.order-item button {
+  padding: 0.3rem 0.5rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #c87d55;
+  color: #fff;
+  cursor: pointer;
+}
+
+.product-card button {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.summary,
+.history {
+  background-color: #fff;
+  border: 1px solid #c87d55;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem;
+}
+
+.summary h2,
+.history h2 {
+  margin-bottom: 1rem;
+}
+
+.summary p {
+  margin-bottom: 0.5rem;
+}
+
+.transaction {
+  padding: 0.5rem 0.8rem;
+  background-color: #fdfbf7;
+  border-radius: 8px;
+  border: 1px solid #c87d55;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.transaction h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.transaction ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#paidInput {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #c87d55;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pos-error {
+  color: red;
+  margin-bottom: 1rem;
+}
+
+#finishBtn {
+  width: 100%;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #c87d55;
+  color: #fff;
+  cursor: pointer;
+}
+
+label[for="paidInput"] {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .pos {
+    grid-template-columns: 1fr;
+  }
+}
