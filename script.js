@@ -261,6 +261,7 @@ function finishOrder() {
 
   saveTransaction(tx);
   renderHistory();
+
   renderSummary();
   // Reset order dan input
   order = [];
@@ -305,6 +306,7 @@ function renderHistory() {
         <p>Total: ${formatRupiah(tx.total)}</p>
         <p>Diterima: ${formatRupiah(tx.paid)}</p>
         <p>Kembalian: ${formatRupiah(tx.change)}</p>
+        <button onclick="printReceipt(${tx.id})">Cetak Struk</button>
       </div>
     `;
   });
@@ -341,3 +343,45 @@ function renderSummary() {
 }
 
 renderSummary();
+
+function clearHistory() {
+  if (loadTransactions().length === 0) return;
+  if (!confirm("Hapus Semua Riwayat Transaksi?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderHistory();
+  renderSummary();
+}
+
+document
+  .getElementById("clearHistoryBtn")
+  .addEventListener("click", clearHistory);
+
+function printReceipt(id) {
+  const tx = loadTransactions().find((t) => t.id === id);
+  if (!tx) return;
+
+  const lines = tx.items
+    .map(
+      (item) => `
+<div class="r-row">
+<span>${item.name} (${SIZES[item.size].label}) x ${item.qty}</span>
+<span>${formatRupiah(item.price * item.qty)}</span>
+</div>`,
+    )
+    .join("");
+
+  document.getElementById("receipt").innerHTML = `
+    <h2>Kopi Senja</h2>
+    <p>${new Date(tx.time).toLocaleString("id-ID")}</p>
+    <hr />
+    ${lines}
+    <hr />
+    <div class="r-row"><span>Total</span><span>${formatRupiah(tx.total)}</span></div>
+    <div class="r-row"><span>Diterima</span><span>${formatRupiah(tx.paid)}</span></div>
+    <div class="r-row"><span>Kembalian</span><span>${formatRupiah(tx.change)}</span></div>
+    
+    <p>Terima Kasih!</p>
+    `;
+
+  window.print();
+}
